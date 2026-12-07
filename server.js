@@ -24,10 +24,28 @@ app.get("/api/users", (req, res) => {
   res.status(200).json(users);
 });
 
+app.get("/api/users/:id", (req, res) => {
+  var id = Number(req.params.id);
+  var index = findIndex(id);
+  if (index === -1) {
+    res.status(404).json({ message: "User not found" });
+  }
+  res.status(200).json(users[index]);
+});
+
+function findIndex(id) {
+  for (var i = 0; i < users.length; i++) {
+    if (users[i].id === id) {
+      return i;
+    }
+  }
+  return -1;
+}
+
 var newid = 3;
 app.post("/api/users", (req, res) => {
   const newUser = {
-    id: newid ++,
+    id: newid + 1,
     name: req.body.name,
     image: req.body.image,
     gender: req.body.gender,
